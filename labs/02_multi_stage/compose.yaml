@@ -1,0 +1,24 @@
+# nginx in front, Node behind it: what the submitted image tried to do in one container.
+name: docker-labs
+
+services:
+  proxy:
+    image: docker-labs/network-gateway:final
+    build:
+      context: ../05_network
+      target: gateway
+    ports: ["127.0.0.1:8102:8080"]
+    volumes: ["./proxy.conf:/etc/nginx/conf.d/gateway.conf:ro"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      app: {condition: service_healthy}
+
+  app:
+    image: docker-labs/node:final
+    build: .
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

@@ -1,0 +1,31 @@
+# All labs at once: docker compose up --build --wait
+name: docker-labs
+
+include:
+  - labs/02_multi_stage/compose.yaml # http://localhost:8102
+  - labs/05_network/compose.yaml # http://localhost:8105
+
+x-locked: &locked
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  page:
+    <<: *locked
+    image: docker-labs/page:final
+    build: labs/01_first_image
+    ports: ["127.0.0.1:8101:8080"]
+
+  go:
+    <<: *locked
+    image: docker-labs/go:final
+    build: labs/03_go_scratch
+    ports: ["127.0.0.1:8103:8080"]
+
+  python:
+    <<: *locked
+    image: docker-labs/python:final
+    build: labs/04_python_service
+    ports: ["127.0.0.1:8104:8000"]
