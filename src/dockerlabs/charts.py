@@ -37,4 +37,4 @@ def vulnerabilities(rows: dict[str, dict]) -> dict[str, str]:
 
 
 def rebuilds(rows: dict[str, dict]) -> dict[str, str]:
-    return {name: f"{row['rebuild']['median_s']:.1f} s" for name, row in rows.items() if "rebuild" in row}
+    return {name: f"{row['rebuild']['median_s']:.2f} s" for name, row in rows.items() if "rebuild" in row}

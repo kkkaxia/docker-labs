@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,14 +38,20 @@ def measure(lab: str, variants: list[Variant]) -> dict[str, dict]:
     return rows
 
 
+def _load() -> float:
+    """How many processes wanted a processor in the last minute. Other work on the computer makes builds slower."""
+    return round(os.getloadavg()[0], 1)
+
+
 def lab(folder: Path, measure: Callable[[], dict], draw: Callable[[dict], None], *, redraw: bool) -> None:
     """Measure, save the numbers and draw them; with redraw only draw the saved numbers again."""
     from dockerlabs import report
     from dockerlabs import style as kz
 
     if not redraw:
-        settings_used = {"measured": {**docker.environment(), **scan.update_database()}}
+        measured = {**docker.environment(), **scan.update_database(), "load_before": _load()}
         with docker.builder():
-            report.save(folder, {**settings_used, **measure()})
+            results = measure()
+        report.save(folder, {"measured": {**measured, "load_after": _load()}, **results})
     kz.use()
     draw(report.load(folder))

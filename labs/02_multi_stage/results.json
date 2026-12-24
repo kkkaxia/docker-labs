@@ -1,0 +1,82 @@
+{
+  "measured": {
+    "date": "2026-12-24",
+    "docker": "29.9.3",
+    "architecture": "aarch64",
+    "cpus": 10,
+    "memory_gb": 8.3,
+    "trivy": "0.77.0",
+    "database": "2026-12-24 13:16 UTC",
+    "load_before": 3.2,
+    "load_after": 1.9
+  },
+  "variants": {
+    "submitted": {
+      "unpacked_mb": 69.8,
+      "download_mb": 29.0,
+      "layers": 11,
+      "user": "root",
+      "system": "alpine 3.24.4",
+      "packages": 72,
+      "vulnerabilities": 19,
+      "high_or_critical": 9,
+      "stops_the_gate": 9,
+      "rebuild": {
+        "median_s": 0.14,
+        "min_s": 0.13,
+        "max_s": 0.18,
+        "runs": 7
+      }
+    },
+    "one stage": {
+      "unpacked_mb": 169.7,
+      "download_mb": 62.4,
+      "layers": 6,
+      "user": "root",
+      "system": "alpine 3.25.1",
+      "packages": 166,
+      "vulnerabilities": 41,
+      "high_or_critical": 26,
+      "stops_the_gate": 25
+    },
+    "final": {
+      "unpacked_mb": 141.9,
+      "download_mb": 54.6,
+      "layers": 4,
+      "user": "10001:10001",
+      "system": "alpine 3.25.1",
+      "packages": 18,
+      "vulnerabilities": 0,
+      "high_or_critical": 0,
+      "stops_the_gate": 0,
+      "rebuild": {
+        "median_s": 0.45,
+        "min_s": 0.43,
+        "max_s": 0.46,
+        "runs": 7
+      }
+    }
+  },
+  "answers": {
+    "submitted": {
+      "status": 502,
+      "health": "unhealthy"
+    },
+    "one stage": {
+      "status": 200,
+      "health": "none"
+    },
+    "final": {
+      "status": 200,
+      "health": "healthy"
+    }
+  },
+  "vulnerabilities_inside_npm": 29,
+  "node_file_mb": 128.5,
+  "smoke": {
+    "status": 200,
+    "expected_text": true,
+    "health": "healthy",
+    "user": "10001:10001"
+  }
+}

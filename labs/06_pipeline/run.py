@@ -77,7 +77,8 @@ def draw(results: dict) -> None:
     kz.heading(
         fig,
         "Cross-compiling takes no extra time, emulation does",
-        f"Rebuild of the Go image after one changed line, median of {rows['this processor']['runs']}. "
+        "Go image without its cache mount, rebuilt after one changed line, "
+        f"median of {rows['this processor']['runs']}. "
         f"The other processor is {target}.",
         x=ax.get_position().x0 - 0.13,
         y=1.0,

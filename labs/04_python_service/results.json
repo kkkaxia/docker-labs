@@ -1,0 +1,103 @@
+{
+  "measured": {
+    "date": "2026-12-24",
+    "docker": "29.9.3",
+    "architecture": "aarch64",
+    "cpus": 10,
+    "memory_gb": 8.3,
+    "trivy": "0.77.0",
+    "database": "2026-12-24 13:16 UTC",
+    "load_before": 3.1,
+    "load_after": 1.7
+  },
+  "variants": {
+    "one stage": {
+      "unpacked_mb": 184.6,
+      "download_mb": 60.2,
+      "layers": 8,
+      "user": "root",
+      "system": "debian 13.8",
+      "packages": 107,
+      "vulnerabilities": 220,
+      "high_or_critical": 53,
+      "stops_the_gate": 0
+    },
+    "submitted": {
+      "unpacked_mb": 168.8,
+      "download_mb": 50.1,
+      "layers": 7,
+      "user": "root",
+      "system": "debian 13.8",
+      "packages": 107,
+      "vulnerabilities": 220,
+      "high_or_critical": 53,
+      "stops_the_gate": 0,
+      "rebuild": {
+        "median_s": 0.15,
+        "min_s": 0.15,
+        "max_s": 0.16,
+        "runs": 7
+      }
+    },
+    "fewer packages": {
+      "unpacked_mb": 177.9,
+      "download_mb": 53.7,
+      "layers": 8,
+      "user": "root",
+      "system": "debian 13.8",
+      "packages": 120,
+      "vulnerabilities": 217,
+      "high_or_critical": 54,
+      "stops_the_gate": 1
+    },
+    "Alpine": {
+      "unpacked_mb": 82.4,
+      "download_mb": 28.2,
+      "layers": 8,
+      "user": "root",
+      "system": "alpine 3.25.1",
+      "packages": 63,
+      "vulnerabilities": 16,
+      "high_or_critical": 5,
+      "stops_the_gate": 5
+    },
+    "final": {
+      "unpacked_mb": 80.4,
+      "download_mb": 28.0,
+      "layers": 9,
+      "user": "10001:10001",
+      "system": "alpine 3.25.1",
+      "packages": 44,
+      "vulnerabilities": 0,
+      "high_or_critical": 0,
+      "stops_the_gate": 0,
+      "rebuild": {
+        "median_s": 0.11,
+        "min_s": 0.11,
+        "max_s": 0.13,
+        "runs": 7
+      }
+    }
+  },
+  "left_in_the_first_stage": {
+    "pip_cache_mb": 7.0,
+    "bytecode_of_python_and_pip_mb": 8.1
+  },
+  "rebuild_with_code_copied_first": {
+    "median_s": 21.43,
+    "min_s": 17.71,
+    "max_s": 31.21,
+    "runs": 7
+  },
+  "returns_markup_from_the_form": {
+    "submitted": true,
+    "final": false
+  },
+  "known_forecast": "<h1>Krakow, Poland</h1><p>-3.5 °C, snow</p>",
+  "smoke": {
+    "status": 200,
+    "expected_text": true,
+    "health": "healthy",
+    "user": "10001:10001"
+  }
+}

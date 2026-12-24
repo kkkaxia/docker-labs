@@ -1,0 +1,65 @@
+{
+  "measured": {
+    "date": "2026-12-24",
+    "docker": "29.9.3",
+    "architecture": "aarch64",
+    "cpus": 10,
+    "memory_gb": 8.3,
+    "trivy": "0.77.0",
+    "database": "2026-12-24 13:16 UTC"
+  },
+  "requests": 300,
+  "answers": {
+    "all servers": {
+      "web1": 100,
+      "web2": 100,
+      "web3": 100,
+      "failed": 0
+    },
+    "web2 stopped": {
+      "web1": 150,
+      "web2": 0,
+      "web3": 150,
+      "failed": 0
+    }
+  },
+  "log_lines": {
+    "web1": 100,
+    "web2": 100,
+    "web3": 100
+  },
+  "reaches": {
+    "web1 to the internet": false,
+    "gateway to the internet": true,
+    "web1 to web2": true
+  },
+  "seconds_with_web2_stopped": 1.2,
+  "image": {
+    "unpacked_mb": 21.5,
+    "download_mb": 9.7,
+    "layers": 10,
+    "user": "101:101",
+    "system": "alpine 3.24.4",
+    "packages": 21,
+    "vulnerabilities": 0,
+    "high_or_critical": 0,
+    "stops_the_gate": 0
+  },
+  "submitted": {
+    "image": {
+      "unpacked_mb": 187.1,
+      "download_mb": 62.3,
+      "layers": 7,
+      "system": "debian 13.8",
+      "packages": 152,
+      "vulnerabilities": 461,
+      "high_or_critical": 83,
+      "stops_the_gate": 0
+    },
+    "type": "text/html",
+    "bytes": 204,
+    "found_as_utf8": false,
+    "found_as_utf16": true,
+    "bytes_in_utf8": 101
+  }
+}
