@@ -1,0 +1,3 @@
+# Docker Hub limits anonymous downloads. BuildKit asks this public mirror first and falls back to Docker Hub.
+[registry."docker.io"]
+  mirrors = ["mirror.gcr.io"]
