@@ -131,7 +131,7 @@ tests/                known answers: files of known size, a known forecast, coun
 - The numbers of vulnerabilities are valid for one day and one database (Trivy 0.77.0, 25 December 2026).
 - Base images are pinned by digest, so someone has to update them. `apk upgrade` covers only the Alpine packages.
 - Publishing to GHCR runs only on GitHub. Locally the part before it was checked, for both processors.
-- The commands were run on macOS, `docker compose` only through the mirror so far. Nothing was tested on Windows.
+- The commands were run on macOS. Nothing was tested on Windows.
 
 ## About
 

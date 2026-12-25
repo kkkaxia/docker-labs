@@ -134,7 +134,7 @@ tests/                znane odpowiedzi: pliki o znanym rozmiarze, znana prognoza
 - Liczby podatności dotyczą jednego dnia i jednej bazy (Trivy 0.77.0, 25 grudnia 2026).
 - Obrazy bazowe są przypięte przez digest, więc ktoś musi je aktualizować. `apk upgrade` obejmuje tylko pakiety Alpine.
 - Publikacja w GHCR działa tylko na GitHubie. Lokalnie sprawdzono wszystko, co dzieje się przed nią, dla obu procesorów.
-- Polecenia uruchamiano na macOS, a `docker compose` na razie tylko przez serwer lustrzany. Na Windowsie nic nie było testowane.
+- Polecenia uruchamiano na macOS. Na Windowsie nic nie było testowane.
 
 ## O projekcie
 
