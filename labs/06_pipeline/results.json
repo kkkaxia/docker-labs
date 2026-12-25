@@ -1,22 +1,20 @@
 {
   "measured": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "docker": "29.9.3",
     "architecture": "aarch64",
     "cpus": 10,
     "memory_gb": 8.3,
     "trivy": "0.77.0",
-    "database": "2026-12-24 13:16 UTC"
+    "database": "2026-12-25 13:08 UTC",
+    "load_before": 2.0,
+    "load_after": 6.0
   },
-  "order": {
+  "published_without_a_check": {
     "submitted": [
-      "publish",
-      "check"
+      "Build and push image"
     ],
-    "release": [
-      "check",
-      "publish"
-    ]
+    "release": []
   },
   "submitted_image": {
     "unpacked_mb": 168.8,
@@ -24,7 +22,8 @@
     "layers": 7,
     "system": "debian 13.8",
     "packages": 107,
-    "vulnerabilities": 220,
+    "vulnerabilities": 239,
+    "with_a_fix": 6,
     "high_or_critical": 53,
     "stops_the_gate": 0,
     "exit_code": 1,
@@ -43,23 +42,23 @@
   "builds": {
     "this processor": {
       "platform": "linux/arm64",
-      "median_s": 3.83,
-      "min_s": 3.74,
-      "max_s": 3.88,
+      "median_s": 3.23,
+      "min_s": 3.17,
+      "max_s": 3.24,
       "runs": 7
     },
     "other, cross-compiled": {
       "platform": "linux/amd64",
-      "median_s": 3.84,
-      "min_s": 3.79,
-      "max_s": 3.9,
+      "median_s": 3.19,
+      "min_s": 3.15,
+      "max_s": 3.3,
       "runs": 7
     },
     "other, emulated": {
       "platform": "linux/amd64",
-      "median_s": 26.06,
-      "min_s": 24.29,
-      "max_s": 28.39,
+      "median_s": 23.1,
+      "min_s": 22.44,
+      "max_s": 23.57,
       "runs": 7
     }
   }

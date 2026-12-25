@@ -58,6 +58,7 @@ def draw(results: dict) -> None:
     columns = {
         "answer": {name: str(x["status"]) for name, x in results["answers"].items()},
         "known\nvulnerabilities": charts.vulnerabilities(rows),
+        "with\na fix": charts.with_a_fix(rows),
         "rebuild": charts.rebuilds(rows),
     }
     charts.variants(ax, rows, NOTES, columns)

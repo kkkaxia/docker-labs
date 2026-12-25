@@ -1,4 +1,4 @@
-"""Lab 1: one static page in five images. Every step changes one thing.
+"""Lab 1: one static page in five images. What every step changes is listed on the page.
 
 python labs/01_first_image/run.py            # build and measure
 python labs/01_first_image/run.py --draw     # only the figure, from the saved numbers
@@ -53,7 +53,11 @@ def run() -> dict:
 def draw(results: dict) -> None:
     rows = results["variants"]
     fig, ax = plt.subplots(figsize=(11.5, 4.6))
-    columns = {"known\nvulnerabilities": charts.vulnerabilities(rows), "rebuild": charts.rebuilds(rows)}
+    columns = {
+        "known\nvulnerabilities": charts.vulnerabilities(rows),
+        "with\na fix": charts.with_a_fix(rows),
+        "rebuild": charts.rebuilds(rows),
+    }
     charts.variants(ax, rows, NOTES, columns)
     kz.heading(
         fig,

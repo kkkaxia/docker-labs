@@ -50,6 +50,7 @@ def count(found: dict) -> dict:
         "system": f"{system['Family']} {system['Name']}" if system else "none",
         "packages": sum(len(r.get("Packages") or []) for r in results),
         "vulnerabilities": len(issues),
+        "with_a_fix": sum(bool(v.get("FixedVersion")) for v in issues),
         "high_or_critical": sum(by_severity[s] for s in settings.GATE),
         "stops_the_gate": len(blocking(found)),
     }

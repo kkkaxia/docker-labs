@@ -124,7 +124,11 @@ def run() -> dict:
 def draw(results: dict) -> None:
     rows = results["variants"]
     fig, ax = plt.subplots(figsize=(11.5, 4.6))
-    columns = {"known\nvulnerabilities": charts.vulnerabilities(rows), "rebuild": charts.rebuilds(rows)}
+    columns = {
+        "known\nvulnerabilities": charts.vulnerabilities(rows),
+        "with\na fix": charts.with_a_fix(rows),
+        "rebuild": charts.rebuilds(rows),
+    }
     charts.variants(ax, rows, NOTES, columns)
     kz.heading(fig, "A Go program needs no system around it", charts.note(rows), x=ax.get_position().x0, y=0.97)
     kz.save(fig, HERE / "figure.png")

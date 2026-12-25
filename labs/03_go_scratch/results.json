@@ -1,14 +1,14 @@
 {
   "measured": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "docker": "29.9.3",
     "architecture": "aarch64",
     "cpus": 10,
     "memory_gb": 8.3,
     "trivy": "0.77.0",
-    "database": "2026-12-24 13:16 UTC",
-    "load_before": 1.9,
-    "load_after": 3.1
+    "database": "2026-12-25 13:08 UTC",
+    "load_before": 1.6,
+    "load_after": 3.7
   },
   "variants": {
     "submitted": {
@@ -19,12 +19,13 @@
       "system": "alpine 3.24.4",
       "packages": 74,
       "vulnerabilities": 19,
+      "with_a_fix": 19,
       "high_or_critical": 9,
       "stops_the_gate": 9,
       "rebuild": {
-        "median_s": 2.84,
-        "min_s": 2.82,
-        "max_s": 2.87,
+        "median_s": 2.92,
+        "min_s": 2.85,
+        "max_s": 2.93,
         "runs": 7
       }
     },
@@ -36,6 +37,7 @@
       "system": "alpine 3.25.1",
       "packages": 29,
       "vulnerabilities": 12,
+      "with_a_fix": 12,
       "high_or_critical": 3,
       "stops_the_gate": 3
     },
@@ -47,6 +49,7 @@
       "system": "alpine 3.25.1",
       "packages": 18,
       "vulnerabilities": 12,
+      "with_a_fix": 12,
       "high_or_critical": 3,
       "stops_the_gate": 3
     },
@@ -58,6 +61,7 @@
       "system": "none",
       "packages": 2,
       "vulnerabilities": 0,
+      "with_a_fix": 0,
       "high_or_critical": 0,
       "stops_the_gate": 0
     },
@@ -69,12 +73,13 @@
       "system": "none",
       "packages": 2,
       "vulnerabilities": 0,
+      "with_a_fix": 0,
       "high_or_critical": 0,
       "stops_the_gate": 0,
       "rebuild": {
-        "median_s": 0.37,
+        "median_s": 0.36,
         "min_s": 0.34,
-        "max_s": 0.39,
+        "max_s": 0.37,
         "runs": 7
       }
     }
@@ -88,9 +93,9 @@
     "program_runs": false
   },
   "rebuild_without_cache_mount": {
-    "median_s": 2.86,
-    "min_s": 2.82,
-    "max_s": 2.92,
+    "median_s": 2.94,
+    "min_s": 2.89,
+    "max_s": 2.96,
     "runs": 7
   },
   "clone_during_build": {

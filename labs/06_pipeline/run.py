@@ -60,7 +60,7 @@ def builds(architecture: str) -> dict[str, dict]:
 
 def run() -> dict:
     return {
-        "order": {name: pipeline.order(file) for name, file in WORKFLOWS.items()},
+        "published_without_a_check": {name: pipeline.unguarded(file) for name, file in WORKFLOWS.items()},
         "submitted_image": submitted_image(),
         "problems": {
             f"{name} {platform}": checks.check(name, platform) for name in checks.IMAGES for platform in PLATFORMS
@@ -77,9 +77,8 @@ def draw(results: dict) -> None:
     kz.heading(
         fig,
         "Cross-compiling takes no extra time, emulation does",
-        "Go image without its cache mount, rebuilt after one changed line, "
-        f"median of {rows['this processor']['runs']}. "
-        f"The other processor is {target}.",
+        "Rebuild of the Go image after one changed line, no cache mount, not loaded into Docker. "
+        f"Median of {rows['this processor']['runs']}, the other processor is {target}.",
         x=ax.get_position().x0 - 0.13,
         y=1.0,
     )

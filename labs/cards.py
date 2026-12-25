@@ -79,16 +79,14 @@ def go_scratch(ax, results: dict) -> None:
 
 
 def python_service(ax, results: dict) -> None:
-    """One dot per known vulnerability."""
+    """The same program and packages on two base images."""
     rows = results["variants"]
-    before, after = (rows[name]["vulnerabilities"] for name in ("submitted", "final"))
-    ax.text(60, 90, "submitted", fontsize=15, color=kz.MUTED)
-    ax.text(540, 90, "final", fontsize=15, color=kz.MUTED)
-    rows_of_16 = [(70 + 26 * (i % 16), 130 + 24 * (i // 16)) for i in range(before)]
-    ax.plot(*zip(*rows_of_16, strict=True), "o", color=kz.SERIES[0], markersize=7)
-    number(ax, 60, 540, str(before), size=40)
-    number(ax, 540, 300, str(after), size=90, color=kz.SERIES[1])
-    ax.text(215, 540, "known vulnerabilities", fontsize=15, color=kz.MUTED)
+    pairs = (("on Debian", "fewer packages"), ("on Alpine", "Alpine"))
+    bars(
+        ax,
+        [(title, rows[name]["unpacked_mb"], f"{rows[name]['unpacked_mb']:.0f} MB") for title, name in pairs],
+        highlight="on Alpine",
+    )
 
 
 def network(ax, results: dict) -> None:

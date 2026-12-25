@@ -24,7 +24,7 @@ VARIANTS = [
     Variant("final", HERE, source="app.py", change=CHANGE),
 ]
 NOTES = {
-    "one stage": "submitted, without the second stage",
+    "one stage": "submitted, no second stage",
     "submitted": "two stages, Debian, root",
     "fewer packages": "one stage, no pip cache",
     "Alpine": "Alpine Linux instead of Debian",
@@ -77,7 +77,11 @@ def run() -> dict:
 def draw(results: dict) -> None:
     rows = results["variants"]
     fig, ax = plt.subplots(figsize=(11.5, 4.6))
-    columns = {"known\nvulnerabilities": charts.vulnerabilities(rows), "rebuild": charts.rebuilds(rows)}
+    columns = {
+        "known\nvulnerabilities": charts.vulnerabilities(rows),
+        "with\na fix": charts.with_a_fix(rows),
+        "rebuild": charts.rebuilds(rows),
+    }
     charts.variants(ax, rows, NOTES, columns)
     kz.heading(
         fig,

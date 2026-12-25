@@ -21,6 +21,7 @@ def test_only_serious_vulnerabilities_with_a_fix_stop_the_gate():
         "system": "alpine 3.25",
         "packages": 4,
         "vulnerabilities": 3,
+        "with_a_fix": 2,
         "high_or_critical": 2,
         "stops_the_gate": 1,
     }
