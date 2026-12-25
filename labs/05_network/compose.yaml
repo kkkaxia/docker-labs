@@ -18,7 +18,7 @@ services:
     build:
       context: .
       target: gateway
-    ports: ["127.0.0.1:8105:8080"]
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8105}:8080"]
     networks: [inside, outside]
     read_only: true
     tmpfs: [/tmp]

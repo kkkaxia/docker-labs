@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import time
 import urllib.error
@@ -27,9 +28,11 @@ class Answer(NamedTuple):
         return self.body.decode("utf-8", "replace")
 
 
-def docker(*args: str | Path, timeout: float = 1800) -> str:
+def docker(*args: str | Path, timeout: float = 1800, environment: dict[str, str] | None = None) -> str:
     """Run a docker command and return its output; a failure raises with the message of docker."""
-    done = subprocess.run(["docker", *map(str, args)], capture_output=True, text=True, timeout=timeout)
+    command = ["docker", *map(str, args)]
+    variables = {**os.environ, **(environment or {})}
+    done = subprocess.run(command, capture_output=True, text=True, timeout=timeout, env=variables)
     if done.returncode:
         raise RuntimeError(f"docker {args[0]} failed: {done.stderr.strip()[-2000:]}")
     return done.stdout.strip()
@@ -102,6 +105,16 @@ def health(name: str, timeout: float = 60) -> str:
         if verdict != "starting" or time.monotonic() > end:
             return verdict
         time.sleep(0.2)
+
+
+def becomes(name: str, verdict: str, timeout: float = 90) -> bool:
+    """Wait until the health check of a running container changes to this verdict."""
+    end = time.monotonic() + timeout
+    while state(name).get("Health", {}).get("Status") != verdict:
+        if time.monotonic() > end:
+            return False
+        time.sleep(0.5)
+    return True
 
 
 def get(path: str = "/", *, port: int = settings.PORT, data: bytes | None = None, timeout: float = 10) -> Answer:

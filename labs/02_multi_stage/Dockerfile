@@ -15,5 +15,6 @@ ENV VERSION=$VERSION
 
 USER 10001:10001
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=2s CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+HEALTHCHECK --interval=10s --timeout=2s \
+    CMD wget -q -O - http://127.0.0.1:8080/ | grep -q "^Version: $VERSION$"
 CMD ["node", "/app/server.js"]

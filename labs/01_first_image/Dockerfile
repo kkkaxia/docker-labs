@@ -8,4 +8,5 @@ COPY index.html /usr/share/nginx/html/
 
 USER 101:101
 EXPOSE 8080
-HEALTHCHECK --interval=10s --timeout=2s CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
+# The heading has to be there: nginx answers 200 for any file that is called index.html.
+HEALTHCHECK --interval=10s --timeout=2s CMD wget -q -O - http://127.0.0.1:8080/ | grep -q "<h1>Lab 1: first image</h1>"

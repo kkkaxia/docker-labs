@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-import subprocess
 from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -11,13 +10,18 @@ from contextlib import contextmanager
 from dockerlabs import docker, settings
 
 COMPOSE = settings.LABS / "05_network" / "compose.yaml"
-PORT = 8105
+PORT = 8106  # the demonstration from the README keeps 8105
+PROJECT = "docker-labs-measure"  # its own containers, networks and volumes, so the demonstration is left alone
 SERVERS = ("web1", "web2", "web3")
 NAME = re.compile(r"Answer from (\w+)")
 
 
+def _command(*args: str) -> tuple[str, ...]:
+    return "compose", "--project-name", PROJECT, "--file", str(COMPOSE), *args
+
+
 def compose(*args: str) -> str:
-    return docker.docker("compose", "--file", COMPOSE, *args)
+    return docker.docker(*_command(*args), environment={"GATEWAY_PORT": str(PORT)})
 
 
 def build_images() -> None:
@@ -57,6 +61,4 @@ def logged() -> dict[str, int]:
 
 def reaches(service: str, url: str) -> bool:
     """Can this container open the address?"""
-    command = ["docker", "compose", "--file", str(COMPOSE), "exec", "--no-TTY", service]
-    done = subprocess.run([*command, "wget", "-q", "-T", "3", "-O", "/dev/null", url], capture_output=True)
-    return done.returncode == 0
+    return docker.works(*_command("exec", "--no-TTY", service, "wget", "-q", "-T", "3", "-O", "/dev/null", url))

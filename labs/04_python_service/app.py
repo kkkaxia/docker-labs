@@ -9,7 +9,7 @@ from html import escape
 from urllib.parse import urlencode
 
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse
 
 WEATHER_URL = os.getenv("WEATHER_URL", "https://api.open-meteo.com/v1/forecast")
 TIMEOUT = 5  # seconds
@@ -32,8 +32,23 @@ CITIES = {  # name: country, latitude, longitude
     "Kyoto": ("Japan", 35.01, 135.77),
 }
 
-# WMO weather codes, grouped as in the Open-Meteo documentation: the first code of each group
-SKY = {0: "clear", 1: "partly cloudy", 45: "fog", 51: "drizzle", 61: "rain", 71: "snow", 80: "showers", 95: "storm"}
+# WMO weather codes as named in the Open-Meteo documentation: the first code of every group
+SKY = {
+    0: "clear",
+    1: "mainly clear",
+    2: "partly cloudy",
+    3: "overcast",
+    45: "fog",
+    51: "drizzle",
+    56: "freezing drizzle",
+    61: "rain",
+    66: "freezing rain",
+    71: "snow",
+    77: "snow grains",
+    80: "rain showers",
+    85: "snow showers",
+    95: "thunderstorm",
+}
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -77,8 +92,3 @@ def weather(city: str) -> HTMLResponse:
     except (OSError, ValueError, KeyError):
         return page("<h1>The weather service does not answer</h1>", 502)
     return page(f"<h1>{city}, {country}</h1><p>{now['temperature_2m']} °C, {describe(now['weather_code'])}</p>")
-
-
-@app.get("/healthz")
-def healthz() -> PlainTextResponse:
-    return PlainTextResponse("ok")

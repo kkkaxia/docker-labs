@@ -16,5 +16,5 @@ COPY app.py .
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=2s --start-period=20s --start-interval=1s \
-    CMD wget -q -O /dev/null http://127.0.0.1:8000/healthz || exit 1
+    CMD wget -q -O - http://127.0.0.1:8000/ | grep -q "<option>Warsaw</option>"
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

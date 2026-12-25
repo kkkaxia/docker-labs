@@ -3,9 +3,11 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"log"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 )
 
@@ -18,7 +20,8 @@ func page(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "<h1>Server information</h1>\n<p>Client: %s<br>Hostname: %s<br>Version: %s</p>\n", r.RemoteAddr, hostname, version)
 }
 
-// healthy asks the running server for its page. An image without a shell has no curl or wget to do it.
+// healthy asks the running server for its page and looks for the heading: status 200 alone says nothing about the content.
+// An image without a shell has no curl or wget to do it.
 func healthy() bool {
 	client := http.Client{Timeout: 2 * time.Second}
 	answer, err := client.Get("http://127.0.0.1:8080/")
@@ -26,7 +29,8 @@ func healthy() bool {
 		return false
 	}
 	defer answer.Body.Close()
-	return answer.StatusCode == http.StatusOK
+	body, err := io.ReadAll(io.LimitReader(answer.Body, 1<<16))
+	return err == nil && answer.StatusCode == http.StatusOK && strings.Contains(string(body), "<h1>Server information</h1>")
 }
 
 func main() {
