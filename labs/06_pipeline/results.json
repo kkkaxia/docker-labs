@@ -1,0 +1,65 @@
+{
+  "measured": {
+    "date": "2026-12-25",
+    "docker": "29.9.3",
+    "architecture": "aarch64",
+    "cpus": 10,
+    "memory_gb": 8.3,
+    "trivy": "0.77.0",
+    "database": "2026-12-25 13:08 UTC",
+    "load_before": 2.0,
+    "load_after": 6.0
+  },
+  "published_without_a_check": {
+    "submitted": [
+      "Build and push image"
+    ],
+    "release": []
+  },
+  "submitted_image": {
+    "unpacked_mb": 168.8,
+    "download_mb": 50.1,
+    "layers": 7,
+    "system": "debian 13.8",
+    "packages": 107,
+    "vulnerabilities": 239,
+    "with_a_fix": 6,
+    "high_or_critical": 53,
+    "stops_the_gate": 0,
+    "exit_code": 1,
+    "last_line": "ModuleNotFoundError: No module named 'app'"
+  },
+  "problems": {
+    "page linux/amd64": [],
+    "page linux/arm64": [],
+    "node linux/amd64": [],
+    "node linux/arm64": [],
+    "go linux/amd64": [],
+    "go linux/arm64": [],
+    "python linux/amd64": [],
+    "python linux/arm64": []
+  },
+  "builds": {
+    "this processor": {
+      "platform": "linux/arm64",
+      "median_s": 3.23,
+      "min_s": 3.17,
+      "max_s": 3.24,
+      "runs": 7
+    },
+    "other, cross-compiled": {
+      "platform": "linux/amd64",
+      "median_s": 3.19,
+      "min_s": 3.15,
+      "max_s": 3.3,
+      "runs": 7
+    },
+    "other, emulated": {
+      "platform": "linux/amd64",
+      "median_s": 23.1,
+      "min_s": 22.44,
+      "max_s": 23.57,
+      "runs": 7
+    }
+  }
+}

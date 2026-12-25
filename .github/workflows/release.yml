@@ -1,0 +1,60 @@
+name: Publish images
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository }}
+
+jobs:
+  # Cannot write to the registry. When one of the four images fails, the job fails and nothing is published.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          image: tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+          platforms: arm64
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -e .
+      - name: Build, start and scan the four images for both processors
+        run: python -m dockerlabs check --platform linux/amd64 linux/arm64 --registry "$REGISTRY" --version "$GITHUB_REF_NAME"
+      - name: Save the images that were checked
+        run: docker save --output images.tar $(docker images --format '{{.Repository}}:{{.Tag}}' "$REGISTRY/*")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: images
+          path: images.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: images
+      - run: docker load --input images.tar
+      - name: Publish every image under one name for both processors
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for name in page node go python; do
+            image="$REGISTRY/$name:$GITHUB_REF_NAME"
+            docker push "$image-amd64"
+            docker push "$image-arm64"
+            docker buildx imagetools create --tag "$image" --tag "$REGISTRY/$name:latest" "$image-amd64" "$image-arm64"
+          done
