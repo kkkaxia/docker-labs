@@ -2,13 +2,14 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
-## [1.0.0] - 2026-12-24
+## [1.0.0] - 2026-12-25
 
 ### Changed
 
 - Six separate repositories became one, with a page, a script and saved numbers for every lab. The submitted files stay in `submitted` folders as the
   starting point of the measurements.
-- Finished images start from versions pinned by digest, run without root and on a read-only disk, and have a health check.
+- Finished images start from versions pinned by digest, run without root and on a read-only disk, and have a health check that
+  reads the page instead of trusting status 200.
 - Lab 3 starts from `scratch`: 5.9 MB, the submitted image had 77.8 MB.
 - Lab 4 uses Open-Meteo instead of OpenWeather, so it needs no API key.
 - Lab 5 has one public port instead of three, and the web servers cannot reach the internet.
@@ -33,7 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 - Measurements of layer sizes, rebuild time and known vulnerabilities for every step.
 - An animation of two images that become smaller step by step, drawn from the saved numbers.
 - Tests with known answers and a check that builds, starts and scans every image for two processors.
-- Publishing to GHCR for a version tag.
+- Publishing to GHCR for a version tag, only when all four images have passed the check.
 - README in English and Polish.
 
 ## [0.1.0] - 2025-06-02

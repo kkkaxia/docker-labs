@@ -11,11 +11,12 @@
 
 # Laboratoria z Dockera
 
-Sześć laboratoriów i jedno pytanie: jak mały, jak szybki w ponownym budowaniu i jak bezpieczny może być obraz kontenera? Obrazy są zmieniane
-krok po kroku i mierzone: rozmiar warstw, czas budowania po zmianie jednej linii i znane podatności. Potem kontener jest uruchamiany i musi dać właściwą odpowiedź.
+Sześć laboratoriów i jedno pytanie: jak mały, jak szybki w ponownym budowaniu i jak bezpieczny może być obraz kontenera? Obrazy są zmieniane krok po
+kroku i mierzone: rozmiar warstw, czas budowania po zmianie jednej linii i znane podatności. Potem kontener jest uruchamiany i musi dać właściwą
+odpowiedź.
 
-Obraz strony statycznej zmalał z 350,9 MB do 21,5 MB, program w Go mieści się w 5,9 MB, a Trivy nie znajduje znanych podatności w żadnym z czterech
-końcowych obrazów (24 grudnia 2026).
+Obraz strony statycznej zmalał z 350,9 MB do 21,5 MB, program w Go mieści się w 5,9 MB, a w żadnym z czterech końcowych obrazów nie ma pakietu ze
+znaną podatnością, którą można już naprawić (Trivy, 25 grudnia 2026).
 
 [Laboratoria](#laboratoria) | [Rozmiary](#rozmiary-krok-po-kroku) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie) | [Struktura](#struktura)
 
@@ -30,7 +31,7 @@ Opisy laboratoriów są po angielsku.
 </tr>
 <tr>
 <td><a href="labs/03_go_scratch/README.md"><img src="docs/cards/03_go_scratch.png" alt="Duży kwadrat to obraz z kompilatorem, 357 MB, a mały to sam program, 5,9 MB" width="100%"></a><br><b><a href="labs/03_go_scratch/README.md">3. Go w pustym obrazie</a></b><br>Bez systemu i bez powłoki, 5,9 MB. Program sam sprawdza, czy działa.</td>
-<td><a href="labs/04_python_service/README.md"><img src="docs/cards/04_python_service.png" alt="220 kropek to podatności oddanego obrazu, końcowy nie ma żadnej" width="100%"></a><br><b><a href="labs/04_python_service/README.md">4. Usługa w Pythonie</a></b><br>Z 220 znanych podatności nie została żadna. Zmiana jednej linii kosztuje 0,11 s, a przy złej kolejności warstw 21,43 s, bo pip pobiera wszystko od nowa.</td>
+<td><a href="labs/04_python_service/README.md"><img src="docs/cards/04_python_service.png" alt="Dwa słupki: usługa na Debianie zajmuje 178 MB, na Alpine 82 MB" width="100%"></a><br><b><a href="labs/04_python_service/README.md">4. Usługa w Pythonie</a></b><br>Alpine zamiast Debiana oszczędza 95,5 MB. Po zmianie jednej linii budowanie trwa ułamek sekundy, a przy złej kolejności warstw pip pobiera wszystko od nowa i trwa to od kilku do kilkudziesięciu sekund.</td>
 </tr>
 <tr>
 <td><a href="labs/05_network/README.md"><img src="docs/cards/05_network.png" alt="Słupki: trzy serwery odpowiadają po 100 razy, a gdy jeden stoi, dwa pozostałe po 150 razy" width="100%"></a><br><b><a href="labs/05_network/README.md">5. Sieć</a></b><br>Trzy serwery nginx za bramą. Po zatrzymaniu jednego nadal jest odpowiedź na wszystkie 300 żądań.</td>
@@ -57,8 +58,9 @@ Dlatego kontrola przed publikacją uruchamia każdy obraz i czyta jego odpowied�
 
 ## Błędy znalezione przy przepisywaniu
 
-Klucz i kolejność kroków widać w samych oddanych plikach, a pozostałe błędy powtórzono, uruchamiając te pliki (błąd z `git clone` na małym lokalnym repozytorium). Leżą one w folderze `submitted` przy
-każdym laboratorium.
+Oddane pliki leżą w folderze `submitted` przy każdym laboratorium, usunięto z nich tylko klucz API, adres e-mail i ścieżkę do folderu domowego.
+Kolejność kroków widać w oddanym pliku workflow, a pozostałe błędy powtórzono, uruchamiając te pliki (błąd z `git clone` na małym lokalnym
+repozytorium).
 
 | Oddana praca | Błąd | Skutek | Teraz |
 |---|---|---|---|
@@ -81,8 +83,8 @@ cd docker-labs
 docker compose up --build --wait
 ```
 
-Pod adresem http://localhost:8101 jest strona, a na kolejnych portach: 8102 (Node za serwerem nginx), 8103 (Go), 8104 (pogoda) i 8105 (trzy serwery, warto
-odświeżyć kilka razy). Wszystko zatrzymuje `docker compose down -v`.
+Pod adresem http://localhost:8101 jest strona, a na kolejnych portach: 8102 (Node za serwerem nginx), 8103 (Go), 8104 (pogoda) i 8105 (trzy serwery,
+warto odświeżyć kilka razy). Wszystko zatrzymuje `docker compose down -v`.
 
 Jeśli Docker Hub odpowiada `429 Too Many Requests`, można budować przez publiczny serwer lustrzany:
 
@@ -94,7 +96,7 @@ BUILDX_BUILDER=labs docker compose up --build --wait
 Pomiary i testy są w Pythonie:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest                              # reguły dla Dockerfile, zapisane liczby, pliki workflow
 pytest -m docker                    # buduje i uruchamia obrazy, od 3 do 5 minut
@@ -124,7 +126,12 @@ tests/                znane odpowiedzi: pliki o znanym rozmiarze, znana prognoza
 ## Ograniczenia
 
 - Pomiary pochodzą z jednego komputera z procesorem Apple i Dockerem 29.9.3. Obrazy dla amd64 mają inny rozmiar, a czasy zależą od komputera.
-- Liczba podatności dotyczy jednego dnia i jednej bazy (Trivy 0.77.0, 24 grudnia 2026). Z czasem w tym samym obrazie zwykle przybywa znanych podatności.
+- „Oddany obraz” to oddany plik Dockerfile na obrazach bazowych z 24 grudnia 2026, a nie obraz zbudowany w 2025 roku.
+- Zero znanych podatności nie znaczy, że obraz jest bezpieczniejszy niż na Debianie. Dla Debiana i Ubuntu Trivy wypisuje też podatności bez poprawki,
+  a [dla Alpine nie](https://github.com/aquasecurity/trivy/blob/v0.77.0/docs/guide/coverage/os/alpine.md), więc po `apk upgrade` prawie nic nie
+  zostaje na liście.
+- Trivy sprawdza pakiety. Same programy `node` i `python` są w końcowych obrazach zwykłymi plikami i na jego liście ich nie ma.
+- Liczby podatności dotyczą jednego dnia i jednej bazy (Trivy 0.77.0, 25 grudnia 2026).
 - Obrazy bazowe są przypięte przez digest, więc ktoś musi je aktualizować. `apk upgrade` obejmuje tylko pakiety Alpine.
 - Publikacja w GHCR działa tylko na GitHubie. Lokalnie sprawdzono wszystko, co dzieje się przed nią, dla obu procesorów.
 - Polecenia uruchamiano na macOS, a `docker compose` na razie tylko przez serwer lustrzany. Na Windowsie nic nie było testowane.

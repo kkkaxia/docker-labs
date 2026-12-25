@@ -14,8 +14,8 @@
 Six labs with one question: how small, how quick to rebuild and how safe can a container image be? The images are changed step by step and measured:
 size of the layers, rebuild time after one changed line, known vulnerabilities. Then the container is started and has to give the right answer.
 
-The image of a static page went from 350.9 MB to 21.5 MB, a Go program fits in 5.9 MB, and Trivy finds no known vulnerabilities in any of the four
-final images (24 December 2026).
+The image of a static page went from 350.9 MB to 21.5 MB, a Go program fits in 5.9 MB, and none of the four final images has a package with a known
+vulnerability that could already be fixed (Trivy, 25 December 2026).
 
 [Labs](#labs) | [Sizes](#sizes-step-by-step) | [Mistakes found](#mistakes-found-while-rewriting) | [Run it](#run-it) | [Structure](#structure)
 
@@ -28,7 +28,7 @@ final images (24 December 2026).
 </tr>
 <tr>
 <td><a href="labs/03_go_scratch/README.md"><img src="docs/cards/03_go_scratch.png" alt="A large square for the image with the compiler, 357 MB, and a small one for the program, 5.9 MB" width="100%"></a><br><b><a href="labs/03_go_scratch/README.md">3. Go in an empty image</a></b><br>No system, no shell, 5.9 MB. The program checks its own health.</td>
-<td><a href="labs/04_python_service/README.md"><img src="docs/cards/04_python_service.png" alt="220 dots for the vulnerabilities of the submitted image and none for the final one" width="100%"></a><br><b><a href="labs/04_python_service/README.md">4. Python service</a></b><br>From 220 known vulnerabilities to none. A changed line costs 0.11 s, or 21.43 s if the wrong order of layers makes pip download everything again.</td>
+<td><a href="labs/04_python_service/README.md"><img src="docs/cards/04_python_service.png" alt="Two bars: the service on Debian has 178 MB, on Alpine 82 MB" width="100%"></a><br><b><a href="labs/04_python_service/README.md">4. Python service</a></b><br>Alpine instead of Debian saves 95.5 MB. A changed line is built in a fraction of a second. With the wrong order of layers pip downloads everything again, which takes from several to tens of seconds.</td>
 </tr>
 <tr>
 <td><a href="labs/05_network/README.md"><img src="docs/cards/05_network.png" alt="Bars: three servers answer 100 requests each, two answer 150 each when one is stopped" width="100%"></a><br><b><a href="labs/05_network/README.md">5. Network</a></b><br>Three nginx servers behind a gateway. With one stopped, all 300 requests are still answered.</td>
@@ -41,8 +41,8 @@ final images (24 December 2026).
 <img src="docs/sizes.gif" alt="Animation: the Go image shrinks from 357.2 MB to 5.9 MB, mostly through the second stage, the Python image from 184.6 MB to 80.4 MB, mostly through the smaller base image" width="100%">
 
 A second stage and a smaller base image are often named together, but they do different things. For the Go program the second stage saves 339.6 MB,
-because the compiler stays behind. For the Python service it saves 15.8 MB, and there the base image decides: Alpine instead of Debian takes away
-95.5 MB.
+because the compiler stays behind. For the Python service it saves 15.8 MB, and there the base image decides: Alpine instead of Debian takes away 95.5
+MB.
 
 A small image, a healthy container and a clean scan still do not say that the program works. Three submitted images show it:
 
@@ -56,9 +56,9 @@ That is why the check that comes before publishing starts every image and reads 
 
 ## Mistakes found while rewriting
 
-The key and the order of steps can be read in the submitted files. The other mistakes were repeated by running them, the one with `git clone` on a small
-local repository. The files are kept in the
-`submitted` folder of every lab.
+The submitted files are in the `submitted` folder of every lab, only the API key, an e-mail address and a home folder path were removed. The order of
+the steps can be read in the submitted workflow. The other mistakes were repeated by running the files, the one with `git clone` on a small local
+repository.
 
 | Submitted work | Mistake | Effect | Now |
 |---|---|---|---|
@@ -81,8 +81,8 @@ cd docker-labs
 docker compose up --build --wait
 ```
 
-Open http://localhost:8101 (page), 8102 (Node behind nginx), 8103 (Go), 8104 (weather) and 8105 (three servers, reload a few times). Stop everything with
-`docker compose down -v`.
+Open http://localhost:8101 (page), 8102 (Node behind nginx), 8103 (Go), 8104 (weather) and 8105 (three servers, reload a few times). Stop everything
+with `docker compose down -v`.
 
 If Docker Hub answers `429 Too Many Requests`, build through a public mirror:
 
@@ -94,7 +94,7 @@ BUILDX_BUILDER=labs docker compose up --build --wait
 The measurements and tests are in Python:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest                              # rules for Dockerfiles, saved numbers, workflows
 pytest -m docker                    # builds and starts the images, 3 to 5 minutes
@@ -124,7 +124,11 @@ tests/                known answers: files of known size, a known forecast, coun
 ## Limitations
 
 - Measured on one computer: Apple silicon, Docker 29.9.3. Sizes for amd64 differ, and times depend on the machine.
-- The number of vulnerabilities is valid for one day and one database (Trivy 0.77.0, 24 December 2026). The same image usually gets more of them with time.
+- "Submitted" means the submitted Dockerfile on the base images of 24 December 2026, not the image that was built in 2025.
+- Zero known vulnerabilities does not mean safer than Debian. Trivy lists vulnerabilities without a fix for Debian and Ubuntu, but [not for
+  Alpine](https://github.com/aquasecurity/trivy/blob/v0.77.0/docs/guide/coverage/os/alpine.md), so after `apk upgrade` almost nothing is left to list.
+- Trivy looks at packages. `node` and `python` themselves are plain files in the final images, not packages, and are not in its list.
+- The numbers of vulnerabilities are valid for one day and one database (Trivy 0.77.0, 25 December 2026).
 - Base images are pinned by digest, so someone has to update them. `apk upgrade` covers only the Alpine packages.
 - Publishing to GHCR runs only on GitHub. Locally the part before it was checked, for both processors.
 - The commands were run on macOS, `docker compose` only through the mirror so far. Nothing was tested on Windows.
